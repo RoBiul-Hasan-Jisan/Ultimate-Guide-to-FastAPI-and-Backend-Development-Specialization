@@ -1,11 +1,5 @@
 
 
-
-
-
-
-
-
 from fastapi import FastAPI
 
 app = FastAPI()
@@ -34,10 +28,10 @@ Here 5 is a path parameter.
 
 -> What is a path parameter?
 
-A dynamic part of the URL used to identify a resource.
+ A dynamic part of the URL used to identify a resource.
 
 -> How does FastAPI validate path parameters?
 
-Using type hints and Pydantic validation.
+ Using type hints and Pydantic validation.
 
 '''

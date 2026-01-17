@@ -23,3 +23,30 @@ def delete_item(item_id: int, force: bool = Query(False)):
     
     deleted_item = items_db.pop(item_id)
     return {"message": "Item deleted", "item": deleted_item}
+
+
+
+
+''' 
+
+DELETE is used to remove a resource from the server.
+Typically identified by a path parameter (like id).
+-> Difference between DELETE and PUT/PATCH?
+
+ DELETE → removes resource
+ PUT → replaces resource
+ PATCH → updates resource partially
+
+-> What status code should DELETE return?
+
+ 200 OK if deleted, 404 if not found, 204 No Content also possible
+
+-> Can DELETE have request body?
+
+ Technically yes, but not recommended; usually path + query params
+
+-> How to handle optional behavior in DELETE?
+
+ Use query parameters, e.g., force=true
+
+'''

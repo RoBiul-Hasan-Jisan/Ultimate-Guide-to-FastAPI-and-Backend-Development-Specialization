@@ -4,16 +4,17 @@
 from fastapi import FastAPI
 from functools import wraps
 
-app = FastAPI
+app = FastAPI()
 
 
 def log_endpoint(func):
    @wraps(func)
    def wrapper(*args,**Kwargs):
       print("hello log end")
-      return func(*args,**Kwargs)
+      return func(*args, **Kwargs)
+   return wrapper
    
-@app.get("/")
+@app.get("/hello")
 @log_endpoint
 def sh():
    return {
@@ -75,34 +76,24 @@ say_hello()
 
 -> What is a decorator?
 
-A function that modifies another function’s behavior without changing its code.
+ A function that modifies another function’s behavior without changing its code.
 
 -> Why *args, **kwargs?
 
-To support any function signature.
+ To support any function signature.
 
 -> Why use functools.wraps?
 
-To preserve function metadata like name, docstring, and annotations.
+ To preserve function metadata like name, docstring, and annotations.
 
 -> Where are decorators used in FastAPI?
 
-Authentication, authorization, logging, rate-limiting, dependency injection.
+ Authentication, authorization, logging, rate-limiting, dependency injection.
 
 -> Difference between decorator and middleware?
 
-Decorators wrap functions; middleware wraps requests globally.
+ Decorators wrap functions; middleware wraps requests globally.
 
 
 
 '''
-def need():
-    def notneed():
-     return "hello python"
-    return need()
-
-
-
-x = need()
-
-print (x)

@@ -1,0 +1,22 @@
+if i  need run than it 
+uvicorn main:app
+
+uvicorn <filename>:<FastAPI_variable_name>
+
+
+A virtual environment is like a separate little box for each Python project. Inside this box, you can install whatever libraries or tools you need without messing up other projects or your computer’s main Python.
+
+Why it’s important:
+
+Keeps your project’s libraries separate.
+
+Prevents version conflicts between projects.
+
+Makes it easy to share your project with others.
+
+Example:
+
+Project A needs Django 4.2
+
+Project B needs Django 3.3
+Without a virtual environment, they would fight! With it, each project has its own version safely.
